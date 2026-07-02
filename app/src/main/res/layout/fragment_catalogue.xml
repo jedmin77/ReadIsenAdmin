@@ -1,0 +1,150 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#FFFFFF"
+    tools:context=".CatalogueFragment">6
+
+    <TextView
+        android:id="@+id/tvCatalogueTitle"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Catalogue des livres"
+        android:textSize="28sp"
+        android:textStyle="bold"
+        android:textColor="@color/black"
+        android:layout_marginTop="24dp"
+        android:layout_marginStart="24dp"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintStart_toStartOf="parent" />
+
+    <TextView
+        android:id="@+id/tvCatalogueSubtitle"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="8 livres disponibles"
+        android:textColor="#808080"
+        android:textSize="14sp"
+        android:layout_marginTop="4dp"
+        app:layout_constraintTop_toBottomOf="@id/tvCatalogueTitle"
+        app:layout_constraintStart_toStartOf="@id/tvCatalogueTitle" />
+
+    <EditText
+        android:id="@+id/etSearch"
+        android:layout_width="0dp"
+        android:layout_height="50dp"
+        android:hint="Rechercher par titre ou auteur..."
+        android:background="#F5F5F5"
+        android:paddingStart="16dp"
+        android:layout_marginTop="24dp"
+        android:layout_marginEnd="24dp"
+        app:layout_constraintTop_toBottomOf="@id/tvCatalogueSubtitle"
+        app:layout_constraintStart_toStartOf="@id/tvCatalogueTitle"
+        app:layout_constraintEnd_toEndOf="parent" />
+
+    <androidx.swiperefreshlayout.widget.SwipeRefreshLayout
+        android:id="@+id/swipeRefresh"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:layout_marginTop="24dp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/etSearch">
+
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/rvBooks"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent" />
+
+    </androidx.swiperefreshlayout.widget.SwipeRefreshLayout>
+
+    <LinearLayout
+        android:id="@+id/layoutProfil"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:visibility="gone"
+        android:padding="16dp"
+        android:background="#FFFFFF"
+        android:elevation="4dp"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent">
+
+        <TextView
+            android:id="@+id/tvBonjourProfil"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Bonjour "
+            android:textSize="22sp"
+            android:textStyle="bold"
+            android:textColor="#0A1128"
+            android:layout_marginBottom="24dp"/>
+
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:text="Nom d'utilisateur" android:textStyle="bold" android:textColor="#000"/>
+        <EditText
+            android:id="@+id/etNouveauUsername"
+            android:layout_width="match_parent" android:layout_height="48dp"
+            android:background="#F5F5F5" android:paddingHorizontal="12dp"
+            android:layout_marginTop="4dp"/>
+        <Button
+            android:id="@+id/btnSauvegarderUsername"
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:text="Modifier le nom d'utilisateur"
+            android:backgroundTint="#0A1128" android:textColor="#FFFFFF"
+            android:layout_marginTop="8dp" android:layout_marginBottom="24dp"/>
+
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:text="Ancien mot de passe" android:textStyle="bold" android:textColor="#000"/>
+        <EditText
+            android:id="@+id/etAncienPassword"
+            android:layout_width="match_parent" android:layout_height="48dp"
+            android:background="#F5F5F5" android:paddingHorizontal="12dp"
+            android:inputType="textPassword" android:layout_marginTop="4dp"/>
+
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:text="Nouveau mot de passe" android:textStyle="bold" android:textColor="#000"
+            android:layout_marginTop="12dp"/>
+        <EditText
+            android:id="@+id/etNouveauPassword"
+            android:layout_width="match_parent" android:layout_height="48dp"
+            android:background="#F5F5F5" android:paddingHorizontal="12dp"
+            android:inputType="textPassword" android:layout_marginTop="4dp"/>
+        <Button
+            android:id="@+id/btnSauvegarderPassword"
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:text="Modifier le mot de passe"
+            android:backgroundTint="#0A1128" android:textColor="#FFFFFF"
+            android:layout_marginTop="8dp" android:layout_marginBottom="24dp"/>
+
+        <Button
+            android:id="@+id/btnDeconnexion"
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:text="Se déconnecter"
+            style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+            android:textColor="#FF0000"
+            app:strokeColor="#FF0000"/>
+    </LinearLayout>
+
+    <LinearLayout
+        android:id="@+id/layoutFormulaire"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:visibility="gone"
+        android:background="#FFFFFF"
+        android:elevation="4dp"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent">
+
+    </LinearLayout>
+
+</androidx.constraintlayout.widget.ConstraintLayout>
